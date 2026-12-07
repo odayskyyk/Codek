@@ -928,23 +928,23 @@ body.full-preview #preview {
   }
 }
 
-/* Codek Liquid Glass surfaces and project controls */
+/* Codek surfaces and project controls */
 .top, .sectionhead, .devicebar, .address, .bottomhead, .status, #sidebar, #preview, #bottomPane {
   background-color:color-mix(in srgb, var(--side) 88%, transparent);
-  backdrop-filter:blur(14px) saturate(115%);
+  backdrop-filter:blur(8px);
 }
-.top { background-color:color-mix(in srgb, #343b43 90%, transparent); border-bottom-color:#ffffff20; }
-.primary { background:var(--accent); color:#252a30; box-shadow:inset 0 1px #fff8, 0 3px 12px #ffd21e22; }
+.top { background-color:var(--bar); border-bottom-color:var(--line); }
+.primary { background:var(--accent); color:#252a30; }
 .primary:hover { background:#ffe16a; color:#252a30; }
 .brand img { display:block; width:31px; height:31px; margin-right:5px; }
 .project-divider { border:0; border-top:1px solid #ffffff20; margin:10px 0; }
 .project-list { max-height:34vh; overflow:auto; }
 .project-item { justify-content:flex-start!important; text-align:left; width:100%; min-height:36px; }
 .project-hint { margin:9px 0 0; font-size:11px; color:var(--muted); }
-.about-card { padding:15px 16px; margin:0 0 12px; border:1px solid #ffffff20; border-radius:12px; background:linear-gradient(145deg,#ffffff0b,#ffffff03); box-shadow:inset 0 1px #ffffff12; }
+.about-card { padding:16px; margin:0 0 12px; border:1px solid var(--line); border-radius:12px; background:var(--side); }
 .about-card h3 { margin:5px 0 7px; font-size:18px; letter-spacing:-.3px; }
 .about-card p { margin:0; line-height:1.65; }
-.about-card .eyebrow { color:var(--accent); font-size:10px; letter-spacing:.12em; font-weight:700; }
+.about-card .eyebrow { color:var(--muted); font-size:11px; font-weight:500; }
 #dialogBody .about-card a { color:#ffe16a; text-decoration:none; }
 #dialogBody .about-card a:hover { text-decoration:underline; }
 #device.desktop { padding:7px 7px 14px; border:1px solid #68737d; border-radius:9px 9px 5px 5px; background:#151a1f; box-shadow:0 13px 32px #0007, inset 0 1px #ffffff35; }
