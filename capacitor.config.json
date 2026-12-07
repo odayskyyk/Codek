@@ -1,0 +1,8 @@
+{
+  "appId": "it.codek.editor",
+  "appName": "Codek",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

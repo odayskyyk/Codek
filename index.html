@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Codek è un IDE locale per creare, modificare e provare progetti web.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: data: 'unsafe-inline' 'unsafe-eval'; style-src 'self' file: data: 'unsafe-inline'; img-src 'self' file: data:; media-src data:; font-src data:; frame-src 'self' about:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>
+      Codek · IDE locale
+    </title>
+    <link rel="stylesheet" href="vendor/codemirror.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="codek.svg">
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="codek.svg" alt="" width="31" height="31">
+        Codek
+      </div>
+      <i class="rule">
+      </i>
+      <button data-act="projects" class="project">
+        <i data-i="folder">
+        </i>
+        <span id="projectName">
+          Progetto
+        </span>
+        <i data-i="down">
+        </i>
+      </button>
+      <button data-act="palette" class="command">
+        <i data-i="search">
+        </i>
+        <span>
+          Cerca un comando…
+        </span>
+        <kbd>
+          Ctrl ⇧ P
+        </kbd>
+      </button>
+      <div class="push">
+      </div>
+      <button data-act="newFile" title="Nuovo file">
+        <i data-i="new">
+        </i>
+        <span>
+          Nuovo
+        </span>
+      </button>
+      <button data-act="newStructure" title="Incolla una struttura di cartelle e file">
+        <i data-i="folderPlus"></i><span>Nuova struttura</span>
+      </button>
+      <button data-act="open" title="Apri file">
+        <i data-i="folder">
+        </i>
+        <span>
+          Apri
+        </span>
+      </button>
+      <button class="primary" data-act="export">
+        <i data-i="export">
+        </i>
+        Esporta
+      </button>
+      <button class="top-extra" data-act="settings" title="Impostazioni">
+        <i data-i="settings">
+        </i>
+      </button>
+      <button class="top-extra" data-act="about" title="About">
+        <i data-i="info">
+        </i>
+      </button>
+    </header>
+    <div class="shell">
+      <nav class="rail" aria-label="Strumenti">
+        <button data-act="explorer" title="Esploratore" class="rail-on">
+          <i data-i="files">
+          </i>
+        </button>
+        <button data-act="stats" title="Statistiche">
+          <i data-i="chart">
+          </i>
+        </button>
+        <div class="push">
+        </div>
+        <button data-act="preview" title="Mostra o nascondi anteprima">
+          <i data-i="live">
+          </i>
+        </button>
+        <button data-act="bottom" title="Mostra o nascondi console">
+          <i data-i="terminal">
+          </i>
+        </button>
+        <button data-act="about" title="About">
+          <i data-i="info">
+          </i>
+        </button>
+        <button data-act="settings" title="Impostazioni">
+          <i data-i="settings">
+          </i>
+        </button>
+      </nav>
+      <aside id="sidebar">
+        <div class="sectionhead">
+          <span>
+            Esploratore
+          </span>
+          <button data-act="filemenu" title="Azioni file">
+            <i data-i="more">
+            </i>
+          </button>
+        </div>
+        <div class="rootrow">
+          <i data-i="box">
+          </i>
+          <strong id="rootName">
+          </strong>
+          <div class="push">
+          </div>
+          <button data-act="newFile" title="Crea file">
+            <i data-i="new">
+            </i>
+          </button>
+          <button data-act="newDir" title="Crea cartella">
+            <i data-i="folderPlus">
+            </i>
+          </button>
+        </div>
+        <div id="tree">
+        </div>
+        <button class="sidefoot" data-act="projects">
+          <i data-i="archive">
+          </i>
+          Progetti locali
+          <i data-i="right">
+          </i>
+        </button>
+        <div class="grip vertical" data-resize="side">
+        </div>
+      </aside>
+      <main>
+        <div class="upper">
+          <section id="source">
+            <div id="tabs">
+            </div>
+            <div id="crumb">
+            </div>
+            <div id="editorHost">
+              <div id="editor">
+              </div>
+              <canvas id="minimap" title="Mappa del file">
+              </canvas>
+            </div>
+          </section>
+          <section id="preview">
+            <div class="grip vertical" data-resize="preview">
+            </div>
+            <div class="sectionhead">
+              <i data-i="monitor">
+              </i>
+              <strong>
+                Anteprima
+              </strong>
+              <span class="live">
+                <em>
+                </em>
+                Live
+              </span>
+              <div class="push">
+              </div>
+              <button data-act="previewLayout" title="Layout anteprima">
+                <i data-i="layout">
+                </i>
+              </button>
+              <button data-act="full" title="Espandi anteprima">
+                <i data-i="expand">
+                </i>
+              </button>
+            </div>
+            <div class="devicebar">
+              <div class="seg" id="devices">
+                <button data-device="desktop" title="MacBook Pro" aria-label="MacBook Pro">
+                  <i data-i="monitor">
+                  </i>
+                </button>
+                <button data-device="mobile" title="iPhone 18 Pro" aria-label="iPhone 18 Pro">
+                  <i data-i="phone">
+                  </i>
+                </button>
+              </div>
+              <span id="viewport">
+              </span>
+              <div class="push">
+              </div>
+              <button data-act="rotate" title="Ruota dispositivo">
+                <i data-i="rotate">
+                </i>
+              </button>
+            </div>
+            <div class="address">
+              <button data-act="back" title="Indietro">
+                <i data-i="back">
+                </i>
+              </button>
+              <select id="entry" aria-label="Documento di ingresso">
+              </select>
+              <button data-act="inspect" title="Ispeziona un elemento">
+                <i data-i="inspect">
+                </i>
+              </button>
+              <button data-act="refresh" title="Ricarica anteprima">
+                <i data-i="refresh">
+                </i>
+              </button>
+            </div>
+            <div id="stage">
+              <div id="device">
+                <iframe id="frame" title="Anteprima progetto" sandbox="allow-scripts" referrerpolicy="no-referrer">
+                </iframe>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section id="bottomPane">
+          <div class="grip horizontal" data-resize="bottom">
+          </div>
+          <div class="bottomhead">
+            <button data-panel="console">
+              Console
+            </button>
+            <button data-panel="problems">
+              Problemi
+              <small id="problemCount">
+                0
+              </small>
+            </button>
+            <button data-panel="search">
+              Ricerca
+            </button>
+            <button data-panel="output">
+              Output
+            </button>
+            <div class="push">
+            </div>
+            <select id="filter" aria-label="Filtro console">
+              <option value="">
+                Tutti i livelli
+              </option>
+              <option>
+                log
+              </option>
+              <option>
+                info
+              </option>
+              <option>
+                warn
+              </option>
+              <option>
+                error
+              </option>
+              <option>
+                table
+              </option>
+            </select>
+            <button data-act="copyErrors" title="Copia errori">
+              <i data-i="copy">
+              </i>
+            </button>
+            <button data-act="clear" title="Svuota pannello">
+              <i data-i="trash">
+              </i>
+            </button>
+            <button data-act="bottom" title="Comprimi">
+              <i data-i="down">
+              </i>
+            </button>
+          </div>
+          <div id="searchbar" hidden>
+            <input id="globalQuery" placeholder="Cerca testo nel progetto…" aria-label="Testo da cercare">
+          </div>
+          <div id="messages">
+          </div>
+          <form id="repl">
+            <span>
+              ❯
+            </span>
+            <input aria-label="Comando JavaScript" placeholder="Esegui JavaScript nell’anteprima…" autocomplete="off" spellcheck="false">
+          </form>
+        </section>
+      </main>
+    </div>
+    <footer class="status">
+      <em>
+      </em>
+      <span id="saved">
+        Inizializzazione
+      </span>
+      <div class="push">
+      </div>
+      <span id="position">
+      </span>
+      <i class="rule">
+      </i>
+      <span id="language">
+      </span>
+      <i class="rule">
+      </i>
+      <span>
+        UTF-8
+      </span>
+      <button data-act="help" title="Guida rapida">
+        <i data-i="keyboard">
+        </i>
+      </button>
+    </footer>
+    <dialog id="modal">
+      <header>
+        <h2>
+        </h2>
+        <button title="Chiudi" id="dismiss">
+          ×
+        </button>
+      </header>
+      <div id="dialogBody">
+      </div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <input id="fileInput" type="file" multiple hidden>
+    <input id="dirInput" type="file" webkitdirectory multiple hidden>
+    <input id="zipInput" type="file" accept=".zip" hidden>
+    <script src="vendor/codemirror.js">
+    </script>
+    <script src="vendor/jszip.min.js">
+    </script>
+    <script src="js/ui.js">
+    </script>
+    <script src="js/fileSystem.js">
+    </script>
+    <script src="js/editor.js">
+    </script>
+    <script src="js/analysis.js">
+    </script>
+    <script src="js/console.js">
+    </script>
+    <script src="js/structure.js">
+    </script>
+    <script src="js/modules.js">
+    </script>
+    <script src="js/preview.js">
+    </script>
+    <script src="js/app.js">
+    </script>
+  </body>
+</html>

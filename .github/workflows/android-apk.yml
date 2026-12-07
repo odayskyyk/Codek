@@ -1,0 +1,33 @@
+name: Build Codek APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run build:web
+      - run: npx cap add android
+      - run: npx cap sync android
+      - run: npx @capacitor/assets generate --android
+      - run: cd android && ./gradlew assembleDebug
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Codek.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Codek.apk
+          path: Codek.apk
+          if-no-files-found: error

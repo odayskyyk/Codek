@@ -1,0 +1,21 @@
+{
+  "name": "codek",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:web": "node scripts/build-web.mjs",
+    "android:prepare": "npm run build:web && (test -d android || cap add android) && cap sync android && capacitor-assets generate --android",
+    "android:apk": "npm run android:prepare && cd android && ./gradlew assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk ../Codek.apk"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^7.6.11"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  },
+  "overrides": {
+    "tar": "^8.1.4"
+  }
+}
