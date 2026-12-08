@@ -1138,3 +1138,99 @@ body.theme-light .tab.active {
     transition-duration:.01ms!important;
   }
 }
+
+/* Ingresso dell'ambiente e luce ambientale dell'anteprima */
+body>.top {
+  animation:codek-enter-top 520ms var(--ease-ui) both;
+}
+body>.shell {
+  animation:codek-enter-workspace 680ms 70ms var(--ease-ui) both;
+}
+body>.status {
+  animation:codek-enter-status 480ms 180ms var(--ease-ui) both;
+}
+.top::after {
+  content:"";
+  position:absolute;
+  height:1px;
+  left:0;
+  right:0;
+  bottom:-1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent 4%,#ffd21e70 34%,#ffffff38 52%,#ffd21e50 72%,transparent 96%);
+  opacity:.65;
+}
+.primary {
+  background:linear-gradient(132deg,#ffe873 0%,var(--accent) 48%,#edb900 100%);
+  border:1px solid #fff3a64d;
+}
+.primary:hover {
+  background:linear-gradient(132deg,#fff19a 0%,#ffe04b 48%,#f2c221 100%);
+}
+.rail .rail-on {
+  animation:codek-rail-select 360ms var(--ease-ui) both;
+}
+.tab.active::after {
+  transform-origin:center;
+  animation:codek-tab-glint 720ms 120ms var(--ease-ui) both;
+}
+#stage {
+  isolation:isolate;
+}
+#stage::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  left:50%;
+  top:50%;
+  width:min(86%,560px);
+  aspect-ratio:1;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,#ffd21e24 0%,#93a9c01a 31%,#6e78900a 55%,transparent 72%);
+  filter:blur(22px);
+  opacity:.72;
+  animation:codek-ambient 8s ease-in-out infinite alternate;
+}
+#device {
+  z-index:1;
+}
+#device.desktop {
+  box-shadow:0 22px 58px #0009,0 0 42px #a9bac51f,inset 0 1px #ffffff50;
+}
+#device.mobile {
+  box-shadow:0 22px 54px #000a,0 0 34px #ffd21e12,inset 0 1px #ffffff70;
+}
+@keyframes codek-enter-top {
+  from { opacity:0; transform:translateY(-9px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes codek-enter-workspace {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes codek-enter-status {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes codek-rail-select {
+  from { box-shadow:inset 0 0 0 transparent; }
+  to { box-shadow:inset 0 0 18px #ffd21e0c; }
+}
+@keyframes codek-tab-glint {
+  from { transform:scaleX(.18); opacity:0; }
+  to { transform:scaleX(1); opacity:.78; }
+}
+@keyframes codek-ambient {
+  from { transform:translate(-53%,-48%) scale(.91); opacity:.42; }
+  to { transform:translate(-47%,-52%) scale(1.09); opacity:.78; }
+}
+body.theme-light #stage::before {
+  background:radial-gradient(circle,#e5b72820 0%,#7b9ab31b 34%,#8294a010 55%,transparent 72%);
+  opacity:.62;
+}
+@media(prefers-reduced-motion:reduce) {
+  body>.top,body>.shell,body>.status,.rail .rail-on,.tab.active::after,#stage::before {
+    animation:none!important;
+  }
+}
